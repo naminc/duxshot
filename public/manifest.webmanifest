@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "DuxShot Studio",
+  "short_name": "DuxShot",
+  "description": "Make every screenshot worth sharing.",
+  "start_url": "/studio/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf9f7",
+  "theme_color": "#6941e4",
+  "icons": [
+    {"src":"/icons/icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"/icons/icon-512.png","sizes":"512x512","type":"image/png"},
+    {"src":"/icons/duxshot.svg","sizes":"any","type":"image/svg+xml"}
+  ]
+}
