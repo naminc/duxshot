@@ -66,7 +66,10 @@ export function sectionCopy(locale: Locale, section: Section) {
 
 export function metadata(locale: Locale, section?: Section): Metadata {
   const copy = section ? sectionCopy(locale, section) : { title: siteText[locale].title, description: siteText[locale].description };
-  const title = `${copy.title} | DuxShot`;
+  const pageTitle = section
+    ? copy.title.replace(/\bDuxShot\b/g, "").trim()
+    : locale === "vi" ? "Studio ảnh chụp màn hình miễn phí" : "Free Online Screenshot Studio";
+  const title = `DuxShot — ${pageTitle}`;
   const canonical = url(locale, section);
   const image = "/media/duxshot-og.png";
   return {
