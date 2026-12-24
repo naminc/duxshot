@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Download, FolderOpen, Heart, Import, Plus, Search, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -71,7 +73,7 @@ export function Gallery({ locale }: { locale: Locale }) {
     {error && <p className="field-error" role="alert">{error}</p>}
     {scope === "local" ? <div className="local-template-list">
       {custom.filter((entry) => entry.name.toLocaleLowerCase(locale).includes(search)).map((entry) => <div key={entry.id}>
-        <strong>{entry.name}</strong><Button size="small" asChild><a href={`${url(locale, "studio")}?custom=${entry.id}`}>{vi ? "Mở mẫu" : "Use template"}<ArrowUpRight size={14} /></a></Button>
+        <strong>{entry.name}</strong><Button size="small" asChild><Link href={`${url(locale, "studio")}?custom=${entry.id}`}>{vi ? "Mở mẫu" : "Use template"}<ArrowUpRight size={14} /></Link></Button>
         <Button aria-label={vi ? "Xuất mẫu" : "Export template"} variant="icon" size="small" onClick={() => {
           void database.templates.get(entry.id).then((record) => {
             if (record) download(projectFile(record.project), `${safeName(entry.name)}.duxshot`);
@@ -86,7 +88,7 @@ export function Gallery({ locale }: { locale: Locale }) {
         <div className="gallery-info"><div><h2>{vi ? entry.titleVi : entry.title}</h2><p>{vi ? categoryVi[categories.indexOf(entry.category)] : entry.category}</p></div>
           <Button variant="icon" size="small" aria-label={vi ? "Yêu thích" : "Favorite"} aria-pressed={favorites.includes(entry.id)} onClick={() => mark(entry.id)}>
             <Heart size={16} fill={favorites.includes(entry.id) ? "currentColor" : "none"} /></Button>
-          <Button variant="ghost" size="small" asChild><a href={`${url(locale, "studio")}?template=${entry.id}`}>{vi ? "Dùng" : "Use"}<ArrowUpRight size={14} /></a></Button>
+          <Button variant="ghost" size="small" asChild><Link href={`${url(locale, "studio")}?template=${entry.id}`}>{vi ? "Dùng" : "Use"}<ArrowUpRight size={14} /></Link></Button>
         </div>
       </article>)}
       {!filtered.length && <p>{vi ? "Không có mẫu phù hợp." : "No templates match your filters."}</p>}
@@ -99,7 +101,7 @@ export function Gallery({ locale }: { locale: Locale }) {
           try { download(projectFile(makeTemplate(preview, locale)), `${preview.id}.duxshot`); }
           catch (issue) { setError(issue instanceof Error ? issue.message : String(issue)); }
         }}><Download size={15} />{vi ? "Xuất mẫu" : "Export template"}</Button>
-          <Button asChild variant="primary"><a href={`${url(locale, "studio")}?template=${preview.id}`}>{vi ? "Dùng mẫu" : "Use template"}<ArrowUpRight size={15} /></a></Button></div>
+          <Button asChild variant="primary"><Link href={`${url(locale, "studio")}?template=${preview.id}`}>{vi ? "Dùng mẫu" : "Use template"}<ArrowUpRight size={15} /></Link></Button></div>
       </>}
     </Modal>
   </>;
@@ -127,7 +129,7 @@ export function Projects({ locale }: { locale: Locale }) {
   }
   return <>
     <div className="library-bar">
-      <Button variant="primary" size="small" asChild><a href={`${url(locale, "studio")}?new=1`}><Plus size={15} />{vi ? "Dự án mới" : "New project"}</a></Button>
+      <Button variant="primary" size="small" asChild><Link href={`${url(locale, "studio")}?new=1`}><Plus size={15} />{vi ? "Dự án mới" : "New project"}</Link></Button>
       <Button size="small" onClick={() => upload.current?.click()}><Import size={15} />{vi ? "Nhập dự án" : "Import project"}</Button>
       <Button size="small" disabled={!selection.length && !busy} onClick={() => {
         if (abort.current) { abort.current.abort(); return; }
@@ -148,8 +150,8 @@ export function Projects({ locale }: { locale: Locale }) {
     {!records.length && <div className="library-empty"><FolderOpen size={30} /><h2>{vi ? "Chưa có dự án" : "No local projects yet"}</h2>
       <p>{vi ? "Dự án sẽ tự động lưu sau khi mở studio." : "Your compositions are saved here automatically when you open the studio."}</p></div>}
     <div className="gallery-grid">{records.map((record) => <article className="gallery-card project-card" key={record.id}>
-      <a href={`${url(locale, record.mode)}?project=${record.id}`} className="gallery-image" aria-label={`${vi ? "Mở" : "Open"} ${record.name}`}
-        style={record.thumbnail ? { backgroundImage: `url("${record.thumbnail}")` } : undefined}>{!record.thumbnail && <FolderOpen size={24} />}</a>
+      <Link href={`${url(locale, record.mode)}?project=${record.id}`} className="gallery-image" aria-label={`${vi ? "Mở" : "Open"} ${record.name}`}
+        style={record.thumbnail ? { backgroundImage: `url("${record.thumbnail}")` } : undefined}>{!record.thumbnail && <FolderOpen size={24} />}</Link>
       <div className="gallery-info">
         <div><input aria-label={vi ? "Tên dự án" : "Project name"} defaultValue={record.name} maxLength={120} onBlur={(event) => {
           const name = event.target.value.trim();

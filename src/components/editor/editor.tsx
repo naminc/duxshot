@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useStore } from "zustand";
 import { DropdownMenu } from "radix-ui";
@@ -91,6 +94,8 @@ function LayersPanel({ store, locale }: { store: EditorStore; locale: Locale }) 
 }
 
 export default function Editor({ mode, locale }: { mode: Mode; locale: Locale }) {
+  const searchParams = useSearchParams();
+  const search = searchParams.toString();
   const vi = locale === "vi";
   const t = useTranslations("editor");
   const [store] = useState(() => createEditor(starter(mode, locale)));
@@ -128,10 +133,11 @@ export default function Editor({ mode, locale }: { mode: Mode; locale: Locale })
 
   useEffect(() => {
     let active = true;
-    const query = new URLSearchParams(location.search);
+    const query = new URLSearchParams(search);
     async function open() {
       const template = templates.find((entry) => entry.id === query.get("template"));
       const id = query.get("project");
+      if (id === store.getState().project.id) return;
       const custom = query.get("custom");
       let start: Project | undefined;
       if (template) start = makeTemplate(template, locale);
@@ -142,6 +148,7 @@ export default function Editor({ mode, locale }: { mode: Mode; locale: Locale })
         start = (await database.projects.get(id))?.project;
         if (!start) throw new Error(vi ? "Không tìm thấy dự án cục bộ." : "That local project could not be found.");
       } else if (!query.has("new")) start = (await recent(mode))[0]?.project;
+      else start = starter(mode, locale);
       if (!active) return;
       if (start) store.getState().load(start);
       setReady(true);
@@ -150,7 +157,12 @@ export default function Editor({ mode, locale }: { mode: Mode; locale: Locale })
     }
     void open().catch((issue) => { if (active) { showError(issue); setReady(true); } });
     return () => { active = false; };
-  }, [mode, locale, vi, showError, store]);
+  }, [mode, locale, vi, showError, store, search]);
+
+  useEffect(() => {
+    if (!ready) return;
+    return () => { void save(store.getState().project).catch(showError); };
+  }, [ready, store, showError]);
 
   useEffect(() => {
     if (!ready) return;
@@ -306,15 +318,15 @@ export default function Editor({ mode, locale }: { mode: Mode; locale: Locale })
     <div className="editor-top">
       <Brand locale={locale} />
       <PanelMenu label={sectionCopy(locale, mode).title} icon={<span className="mode-label">{sectionCopy(locale, mode).title}</span>}>
-        {modes.map((item) => <DropdownMenu.Item key={item} asChild><a href={url(locale, item)}>{sectionCopy(locale, item).title}</a></DropdownMenu.Item>)}
+        {modes.map((item) => <DropdownMenu.Item key={item} asChild><Link href={url(locale, item)}>{sectionCopy(locale, item).title}</Link></DropdownMenu.Item>)}
       </PanelMenu>
       <div className="editor-name"><input aria-label={t("projectName")} value={project.name} maxLength={120} onChange={(event) => {
         const name = event.target.value; store.getState().transact((draft) => { draft.name = name; });
       }} onBlur={() => { if (!store.getState().project.name.trim()) store.getState().transact((draft) => { draft.name = vi ? "Bố cục chưa đặt tên" : "Untitled composition"; }); }} /><span>{status === "error" ? t("saveError") : savedProject === project ? t("saved") : ready ? t("saving") : t("opening")}</span></div>
       <div className="editor-top-right">
         <PanelMenu label={t("projectActions")} icon={<FolderOpen size={16} />}>
-          <DropdownMenu.Item asChild><a href={url(locale, "projects")}>{t("projects")}</a></DropdownMenu.Item>
-          <DropdownMenu.Item asChild><a href={`${url(locale, mode)}?new=1`}>{t("newProject")}</a></DropdownMenu.Item>
+          <DropdownMenu.Item asChild><Link href={url(locale, "projects")}>{t("projects")}</Link></DropdownMenu.Item>
+          <DropdownMenu.Item asChild><Link href={`${url(locale, mode)}?new=1`}>{t("newProject")}</Link></DropdownMenu.Item>
           <DropdownMenu.Item onSelect={() => projectInput.current?.click()}>{t("importProject")}</DropdownMenu.Item>
           <DropdownMenu.Item onSelect={() => attempt(() => download(projectFile(project), `${safeName(project.name)}.duxshot`))}>{t("downloadProject")}</DropdownMenu.Item>
           <DropdownMenu.Item onSelect={() => void saveTemplate()}>{t("saveTemplate")}</DropdownMenu.Item>
@@ -361,7 +373,7 @@ export default function Editor({ mode, locale }: { mode: Mode; locale: Locale })
           {!project.assets.length && <p className="panel-note">{t("assetEmpty")}</p>}
         </div>}
         {panel === "templates" && <div className="side-content">
-          <Button asChild size="small"><a href={url(locale, "templates")}>{t("allTemplates")}</a></Button>
+          <Button asChild size="small"><Link href={url(locale, "templates")}>{t("allTemplates")}</Link></Button>
           <div className="template-mini">{templates.slice(0, 8).map((template) => <button key={template.id} onClick={() => applyTemplate(template.id)}>
             <span style={{ backgroundImage: `url(/media/${template.id}.webp),linear-gradient(135deg,${template.colors.join(",")})` }} />{vi ? template.titleVi : template.title}</button>)}</div>
         </div>}

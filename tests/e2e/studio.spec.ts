@@ -6,6 +6,25 @@ async function redraw(page: Page) {
   return page.getByTestId("composition").evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
 }
 
+test("internal navigation keeps the document and opens a new studio project", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("slider").fill("35");
+  await page.evaluate(() => Object.assign(window, { navigationMarker: "same-document" }));
+  const documents: string[] = [];
+  page.on("request", (request) => { if (request.resourceType() === "document") documents.push(request.url()); });
+  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Templates", exact: true }).click();
+  await expect(page.getByRole("searchbox")).toBeVisible();
+  await page.getByRole("searchbox").fill("Daylight");
+  await page.locator("article").filter({ hasText: "Daylight" }).getByRole("link", { name: "Use" }).click();
+  await expect(page.getByRole("textbox", { name: "Project name" })).toHaveValue("Daylight");
+  await expect(page.getByText("Saved locally", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Project actions" }).click();
+  await page.getByRole("menuitem", { name: "New project", exact: true }).click();
+  await expect(page.getByRole("textbox", { name: "Project name" })).toHaveValue("Untitled composition");
+  expect(await page.evaluate(() => Reflect.get(window, "navigationMarker"))).toBe("same-document");
+  expect(documents).toEqual([]);
+});
+
 async function screenshotFixture(page: Page) {
   const source = await page.evaluate(() => {
     const canvas = document.createElement("canvas");

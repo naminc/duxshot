@@ -1,3 +1,5 @@
+
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { modes, type Mode } from "@/engine/model";
@@ -66,7 +68,7 @@ export function PublicPage({ locale, section }: { locale: Locale; section: Secti
   const vi = locale === "vi";
   return <>{breadcrumb}<Header locale={locale} section={section} />
     <main className="site-shell inner-page" id="main-content">
-      <div className="inner-intro"><a href={url(locale)}>DuxShot</a><h1>{copy.title}</h1><p>{copy.description}</p></div>
+      <div className="inner-intro"><Link href={url(locale)}>DuxShot</Link><h1>{copy.title}</h1><p>{copy.description}</p></div>
       {section === "templates" ? <Gallery locale={locale} /> : section === "projects" ? <Projects locale={locale} /> :
         <div className="prose-page">
           {pages[section as keyof typeof pages]?.map(([enTitle, viTitle, enCopy, viCopy]) => <section key={enTitle}><h2>{vi ? viTitle : enTitle}</h2><p>{vi ? viCopy : enCopy}</p></section>)}
@@ -80,7 +82,7 @@ export function PublicPage({ locale, section }: { locale: Locale; section: Secti
               <a href="/licenses/third-party.txt">{vi ? "Xem thông báo giấy phép" : "View license notices"}</a></section>
             {process.env.NODE_ENV === "development" && <ArtworkGenerator />}
           </>}
-          <Button variant="primary" asChild><a href={url(locale, "studio")}>{vi ? "Mở Studio" : "Open Studio"}<ArrowRight size={16} /></a></Button>
+          <Button variant="primary" asChild><Link href={url(locale, "studio")}>{vi ? "Mở Studio" : "Open Studio"}<ArrowRight size={16} /></Link></Button>
         </div>}
     </main><Footer locale={locale} /></>;
 }

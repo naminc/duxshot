@@ -1,3 +1,5 @@
+
+import Link from "next/link";
 import { Aperture, ArrowRight, ArrowUpRight, Box, CodeXml, Download, Frame, ImagePlus, Layers3, PanelsTopLeft, ScanLine, ShieldCheck, SlidersHorizontal, Smartphone, Sparkles, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { origin, type Locale, type Section, sectionCopy, siteText, url } from "@/i18n/site";
@@ -40,8 +42,8 @@ export function Landing({ locale }: { locale: Locale }) {
             <h1>{hero}</h1>
             <p>{t.description}</p>
             <div className="hero-actions">
-              <Button variant="primary" asChild><a href={url(locale, "studio")}>{t.open}<ArrowRight size={18} /></a></Button>
-              <Button asChild><a href={url(locale, "templates")}>{t.explore}</a></Button>
+              <Button variant="primary" asChild><Link href={url(locale, "studio")}>{t.open}<ArrowRight size={18} /></Link></Button>
+              <Button asChild><Link href={url(locale, "templates")}>{t.explore}</Link></Button>
             </div>
             <div className="hero-promises">
               <span><Zap size={15} />{t.free}</span><span><ShieldCheck size={15} />{t.private}</span><span><PanelsTopLeft size={15} />{t.local}</span>
@@ -52,19 +54,19 @@ export function Landing({ locale }: { locale: Locale }) {
       </section>
       <section className="tools-strip" aria-label={t.features}>
         <div className="site-shell tools-inner">
-          {tools.map(({ route, title, vi, icon: Icon }, index) => <a key={route} href={url(locale, route)} className={index === 0 ? "first-tool" : ""}><Icon size={17} />{locale === "vi" ? vi : title}</a>)}
+          {tools.map(({ route, title, vi, icon: Icon }, index) => <Link key={route} href={url(locale, route)} className={index === 0 ? "first-tool" : ""}><Icon size={17} />{locale === "vi" ? vi : title}</Link>)}
         </div>
       </section>
       <section className="site-shell showcase-section" id="features">
         <div className="section-intro">
           <div><div className="section-kicker">{t.toolkit}</div><h2>{t.toolkitTitle}</h2><p>{t.toolkitDescription}</p></div>
-          <Button variant="ghost" asChild><a href={url(locale, "templates")}>{t.explore}<ArrowUpRight size={17} /></a></Button>
+          <Button variant="ghost" asChild><Link href={url(locale, "templates")}>{t.explore}<ArrowUpRight size={17} /></Link></Button>
         </div>
         <div className="feature-grid">
-          {featured.map(({ route, asset, title, vi, icon: Icon }) => <a className="feature-card" href={url(locale, route)} key={route}>
+          {featured.map(({ route, asset, title, vi, icon: Icon }) => <Link className="feature-card" href={url(locale, route)} key={route}>
             <div className={`feature-art feature-${asset}`} style={{ backgroundImage: `url(/media/${asset}.webp)` }} />
             <div className="feature-copy"><span className="feature-icon"><Icon size={18} /></span><div><h3>{locale === "vi" ? vi : title}</h3><p>{sectionCopy(locale, route as Section).description}</p></div><ArrowUpRight size={17} className="feature-arrow" /></div>
-          </a>)}
+          </Link>)}
         </div>
       </section>
       <section className="workflow-section" id="how-it-works">
@@ -73,7 +75,7 @@ export function Landing({ locale }: { locale: Locale }) {
           <div className="workflow-grid">{steps.map(([Icon, title, copy]) => <div key={title}><Icon size={24} /><h3>{title}</h3><p>{copy}</p></div>)}</div>
         </div>
       </section>
-      <section className="site-shell privacy-band"><ShieldCheck size={32} /><div><h2>{t.privacyTitle}</h2><p>{t.privacyCopy}</p></div><Button asChild><a href={url(locale, "privacy")}>{t.privacy}<ArrowUpRight size={16} /></a></Button></section>
+      <section className="site-shell privacy-band"><ShieldCheck size={32} /><div><h2>{t.privacyTitle}</h2><p>{t.privacyCopy}</p></div><Button asChild><Link href={url(locale, "privacy")}>{t.privacy}<ArrowUpRight size={16} /></Link></Button></section>
       <section className="site-shell ecosystem"><div><div className="section-kicker">STACKDUX</div><h2>{t.ecosystemTitle}</h2></div>
         <div className="ecosystem-grid">{([["DuxBooth", t.booth, "https://booth.stackdux.com", Aperture], ["DuxImage", t.image, "https://image.stackdux.com", ImagePlus], ["StackDux", t.stack, "https://stackdux.com", Box]] as const).map(([name, copy, href, Icon]) =>
           <a key={name} href={href}><Icon size={19} /><div><strong>{name}</strong><p>{copy}</p></div><ArrowUpRight size={15} /></a>)}</div>

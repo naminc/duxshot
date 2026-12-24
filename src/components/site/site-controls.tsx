@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { useState } from "react";
 import { ChevronDown, Globe2, Moon, Sun } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
@@ -23,8 +25,8 @@ export function SiteControls({ locale, section = "" }: { locale: Locale; section
       <DropdownMenu.Trigger asChild><Button variant="ghost" size="small" className="language-button" aria-label={t.language}><Globe2 size={15} /><span>{locale.toUpperCase()}</span><ChevronDown size={12} /></Button></DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content className="menu" align="end" sideOffset={6}>
-          <DropdownMenu.Item asChild><a href={url("en", section)} hrefLang="en">English</a></DropdownMenu.Item>
-          <DropdownMenu.Item asChild><a href={url("vi", section)} hrefLang="vi">Tiếng Việt</a></DropdownMenu.Item>
+          <DropdownMenu.Item asChild><Link href={url("en", section)} hrefLang="en">English</Link></DropdownMenu.Item>
+          <DropdownMenu.Item asChild><Link href={url("vi", section)} hrefLang="vi">Tiếng Việt</Link></DropdownMenu.Item>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>
