@@ -1,5 +1,11 @@
 # DuxShot
 
+[![Version](https://img.shields.io/github/package-json/v/naminc/duxshot?branch=main&style=flat-square&label=Version&logo=git&logoColor=white&color=6941e4)](package.json)
+[![Validate](https://img.shields.io/github/actions/workflow/status/naminc/duxshot/ci.yml?branch=main&style=flat-square&label=Validate&logo=github&logoColor=white)](https://github.com/naminc/duxshot/actions/workflows/ci.yml)
+[![Node.js ≥22](https://img.shields.io/badge/Node.js-%E2%89%A522-43853d?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
+[![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6?style=flat-square&logo=typescript&logoColor=white)](tsconfig.json)
+[![Website built with Next.js 16](https://img.shields.io/badge/Website-Next.js%2016-111111?style=flat-square&logo=nextdotjs&logoColor=white)](https://shot.stackdux.com)
+
 **Make every screenshot worth sharing.**
 
 DuxShot is a local-first screenshot and composition studio by StackDux. Style screenshots and source code, add annotations or device frames, and export images for documentation, social posts, portfolios, and launches.
@@ -42,3 +48,5 @@ With the preview running, `node scripts/measure.mjs` measures cold-page LCP, ini
 - [Browser matrix and limitations](docs/COMPATIBILITY.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Third-party licenses](THIRD_PARTY_LICENSES.md)
+
+Built by [naminc](https://naminc.dev).
