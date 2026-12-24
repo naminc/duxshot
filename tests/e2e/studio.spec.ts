@@ -135,6 +135,7 @@ test("custom 4K PNG and portable project file reopen", async ({ page, browserNam
   test.skip(browserName !== "chromium", "Custom 4K and portability coverage use Chromium.");
   await page.goto("/browser-mockup/?new=1");
   await expect(page.getByTestId("composition")).toBeVisible();
+  await expect(page.getByText("Saved locally", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Export", exact: true }).click();
   const backup = page.waitForEvent("download");
   await page.getByRole("button", { name: "Project file", exact: true }).click();
@@ -158,7 +159,12 @@ test("custom 4K PNG and portable project file reopen", async ({ page, browserNam
   const entries = unzipSync(await readFile((await (await zip).path())!));
   expect(Object.keys(entries).map((name) => name.split(".").at(-1)).sort()).toEqual(["jpg", "png"]);
   await page.goto("/projects/");
-  await page.locator("input[type=file]").setInputFiles({ name: "portable.duxshot", mimeType: "application/json", buffer: file });
+  await expect(page.locator(".project-card")).toHaveCount(1);
+  const chooser = page.waitForEvent("filechooser");
+  await page.getByRole("button", { name: "Import project", exact: true }).click();
+  await (await chooser).setFiles({ name: "portable.duxshot", mimeType: "application/json", buffer: file });
+  await expect(page.locator(".project-card")).toHaveCount(2);
+  await page.reload();
   await expect(page.locator(".project-card")).toHaveCount(2);
 });
 
