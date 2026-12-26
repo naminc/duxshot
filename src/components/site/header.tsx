@@ -66,7 +66,7 @@ export function Footer({ locale }: { locale: Locale }) {
   const t = siteText[locale];
   return <footer className="site-footer">
     <div className="site-shell footer-inner">
-      <div><Brand locale={locale} /><p>{t.footer}</p></div>
+      <div><Brand locale={locale} /><p>{t.footer}</p><p>Built by <a className="author-credit" href="https://naminc.dev">naminc</a>.</p></div>
       <nav aria-label={locale === "vi" ? "Liên kết cuối trang" : "Footer links"}>
         <Link href={url(locale, "studio")}>{t.studio}</Link><Link href={url(locale, "templates")}>{t.templates}</Link>
         <Link href={url(locale, "docs")}>{t.docs}</Link><Link href={url(locale, "privacy")}>{t.privacy}</Link><Link href={url(locale, "terms")}>{t.terms}</Link>
