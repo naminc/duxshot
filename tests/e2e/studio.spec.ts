@@ -6,13 +6,16 @@ async function redraw(page: Page) {
   return page.getByTestId("composition").evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
 }
 
-test("internal navigation keeps the document and opens a new studio project", async ({ page }) => {
+test("internal navigation keeps the document and opens a new studio project", async ({ page, isMobile }) => {
   await page.goto("/");
   await page.getByRole("slider").fill("35");
   await page.evaluate(() => Object.assign(window, { navigationMarker: "same-document" }));
   const documents: string[] = [];
   page.on("request", (request) => { if (request.resourceType() === "document") documents.push(request.url()); });
-  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Templates", exact: true }).click();
+  if (isMobile) {
+    await page.getByRole("button", { name: "Open navigation menu" }).click();
+    await page.getByRole("menuitem", { name: "Templates", exact: true }).click();
+  } else await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Templates", exact: true }).click();
   await expect(page.getByRole("searchbox")).toBeVisible();
   await page.getByRole("searchbox").fill("Daylight");
   await page.locator("article").filter({ hasText: "Daylight" }).getByRole("link", { name: "Use" }).click();

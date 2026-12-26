@@ -110,9 +110,11 @@
 .shortcut-list kbd { font:10px var(--mono); background:var(--panel); border:1px solid var(--line); padding:3px 5px; border-radius:4px; }
 @media(max-width:1000px) {
   .editor-body { grid-template-columns:177px minmax(0,1fr) 233px; }
-  .editor-site-controls { display:none; }
+  .editor-site-controls .theme-button { display:none; }
 }
 @media(max-width:720px) {
+  .editor-top .editor-site-controls .language-button { min-width:44px; height:44px; padding-inline:5px; }
+  .editor-site-controls .language-button > svg { display:none; }
   body:has(.editor) .update-notice { right:8px; bottom:92px; max-width:calc(100vw - 16px); }
   .editor-top { height:49px; padding-inline:7px; gap:2px; }
   .editor-top .brand { font-size:17px; gap:4px; }

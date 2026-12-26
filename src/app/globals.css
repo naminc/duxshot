@@ -62,6 +62,9 @@ svg { flex-shrink:0; }
 .site-nav .ecosystem-nav { display:inline-flex; align-items:center; gap:5px; }
 .site-actions { display:flex; align-items:center; justify-content:flex-end; gap:7px; }
 .language-button { gap:5px; }
+.mobile-menu-trigger { display:none; }
+.mobile-menu { width:min(280px, calc(100vw - 32px)); }
+.mobile-menu [role=menuitem] { min-height:44px; justify-content:flex-start; padding:10px 12px; }
 .site-actions > .button-outline { margin-left:5px; }
 .landing-hero { background:var(--page); position:relative; overflow:hidden; }
 .hero-grid { display:grid; grid-template-columns:.87fr 1.13fr; align-items:center; gap:53px; padding-top:60px; padding-bottom:63px; }
@@ -197,7 +200,9 @@ html[lang=vi] .hero-copy h1 { font-size:clamp(42px, 4.65vw, 64px); line-height:1
 @media(max-width:620px) {
   .site-shell { width:calc(100% - 32px); }
   .header-inner { grid-template-columns:1fr auto; gap:4px; }
-  .site-nav { grid-row:2; grid-column:1/-1; padding-block:2px 11px; justify-content:space-between; }
+  .site-nav { display:none; }
+  .mobile-menu-trigger { display:inline-flex; width:44px; height:44px; }
+  .site-actions .language-button,.site-actions .theme-button { min-width:44px; height:44px; }
   .site-actions { grid-column:2; grid-row:1; }
   .site-header .brand { margin-block:10px; }
   .hero-grid { grid-template-columns:1fr; gap:28px; padding-block:37px 29px; }
