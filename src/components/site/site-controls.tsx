@@ -1,19 +1,23 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Globe2, Moon, Sun } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
 import { siteText, url, type Locale } from "@/i18n/site";
 import { Button } from "@/components/ui/button";
 
 type Theme = "light" | "dark" | "system";
+const subscribeToHydration = () => () => {};
+const hydratedSnapshot = () => true;
+const serverSnapshot = () => false;
 function applyTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
 }
 
 export function SiteControls({ locale, section = "" }: { locale: Locale; section?: string }) {
   const t = siteText[locale];
+  const interactive = useSyncExternalStore(subscribeToHydration, hydratedSnapshot, serverSnapshot);
   const router = useRouter();
   const targetLocale = locale === "en" ? "vi" : "en";
   const [theme, setTheme] = useState<Theme>("system");
@@ -23,6 +27,7 @@ export function SiteControls({ locale, section = "" }: { locale: Locale; section
   }
   return <>
     <Button variant="ghost" size="small" className="language-button"
+      disabled={!interactive}
       aria-label={locale === "en" ? "Chuyển sang tiếng Việt" : "Switch to English"}
       onClick={() => router.push(url(targetLocale, section) + window.location.search + window.location.hash)}>
       <Globe2 size={15} /><span>{locale.toUpperCase()}</span>

@@ -24,7 +24,9 @@ test("mobile menu supports dismissal, keyboard selection, and contained layout",
   await expect(menu).toBeHidden();
   await trigger.focus();
   await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("menuitem", { name: "Studio", exact: true })).toBeFocused();
   await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("menuitem", { name: "Templates", exact: true })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/templates\/$/);
   await expect(menu).toBeHidden();
