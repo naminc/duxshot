@@ -59,9 +59,7 @@ svg { flex-shrink:0; }
 .site-nav { display:flex; gap:33px; align-items:center; }
 .site-nav a { font-size:13px; font-weight:570; color:var(--muted); }
 .site-nav a:hover { color:var(--accent-ink); }
-.ecosystem-trigger { gap:5px; }
-.ecosystem-menu { width:190px; max-width:calc(100vw - 24px); }
-.ecosystem-menu [role=menuitem][aria-current="true"] { color:var(--accent-ink); font-weight:650; }
+.site-nav .ecosystem-nav { display:inline-flex; align-items:center; gap:5px; }
 .site-actions { display:flex; align-items:center; justify-content:flex-end; gap:7px; }
 .language-button { gap:5px; }
 .mobile-menu-trigger { display:none; }
@@ -195,6 +193,7 @@ html[lang=vi] .hero-copy h1 { font-size:clamp(42px, 4.65vw, 64px); line-height:1
   .tools-inner a { padding-inline:13px; }
   .site-nav { gap:14px; }
   .site-nav a { font-size:12px; }
+  .site-nav .ecosystem-nav { display:none; }
   .header-inner { min-height:62px; }
   .site-actions > .button-outline { display:none; }
   .feature-card { grid-column:span 3; }
@@ -205,8 +204,6 @@ html[lang=vi] .hero-copy h1 { font-size:clamp(42px, 4.65vw, 64px); line-height:1
   .site-nav { display:none; }
   .mobile-menu-trigger { display:inline-flex; width:44px; height:44px; }
   .site-actions .language-button,.site-actions .theme-button { min-width:44px; height:44px; }
-  .site-actions .ecosystem-trigger { min-width:44px; height:44px; padding-inline:7px; }
-  .ecosystem-menu [role=menuitem] { min-height:44px; }
   .site-actions { grid-column:2; grid-row:1; }
   .site-header .brand { margin-block:10px; }
   .hero-grid { grid-template-columns:1fr; gap:28px; padding-block:37px 29px; }
@@ -228,16 +225,6 @@ html[lang=vi] .hero-copy h1 { font-size:clamp(42px, 4.65vw, 64px); line-height:1
   .privacy-band > .button { margin-left:0; }
   .ecosystem { margin-block:38px; }
   .footer-inner { flex-direction:column; align-items:flex-start; }
-}
-@media(max-width:460px) {
-  .ecosystem-trigger span { display:none; }
-}
-@media(max-width:360px) {
-  .header-inner { width:calc(100% - 24px); }
-  .site-header .brand { gap:6px; font-size:17px; }
-  .site-header .brand-mark { width:28px; height:28px; }
-  .site-actions { gap:2px; }
-  .site-actions .language-button,.site-actions .ecosystem-trigger { width:44px; gap:3px; padding-inline:0; }
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; }
