@@ -234,9 +234,10 @@ html[lang=vi] .hero-copy h1 { font-size:clamp(42px, 4.65vw, 64px); line-height:1
 }
 @media(max-width:360px) {
   .header-inner { width:calc(100% - 24px); }
-  .site-header .brand { gap:6px; font-size:18px; }
+  .site-header .brand { gap:6px; font-size:17px; }
   .site-header .brand-mark { width:28px; height:28px; }
   .site-actions { gap:2px; }
+  .site-actions .language-button,.site-actions .ecosystem-trigger { width:44px; gap:3px; padding-inline:0; }
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; }
