@@ -1,5 +1,31 @@
 import { expect, test } from "@playwright/test";
 
+test("StackDux menu lists the ecosystem and marks the current product", async ({ page, isMobile }) => {
+  if (isMobile) await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "StackDux", exact: true });
+  await trigger.click();
+  const menu = page.getByRole("menu", { name: "StackDux" });
+  const items = menu.getByRole("menuitem");
+  await expect(items).toHaveText(["StackDux", "DuxBooth", "DuxImage", "DuxShot", "DuxPDF", "DuxQR"]);
+  await expect(menu.locator("[aria-current=true]")).toHaveCount(1);
+  await expect(menu.getByRole("menuitem", { name: "DuxShot" })).toHaveAttribute("aria-current", "true");
+  await expect(menu.getByRole("menuitem", { name: "DuxQR" })).toHaveAttribute("href", "https://qr.stackdux.com");
+  const viewport = page.viewportSize()!;
+  expect(await page.locator(".site-actions").evaluate((element) => element.getBoundingClientRect().right)).toBeLessThanOrEqual(viewport.width);
+  const box = (await menu.boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await trigger.press("ArrowDown");
+  await expect(items.first()).toBeFocused();
+  await page.mouse.click(4, box.y + 20);
+  await expect(menu).toBeHidden();
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: "StackDux", exact: true })).toHaveCount(0);
+});
+
 test("mobile menu supports dismissal, keyboard selection, and contained layout", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
