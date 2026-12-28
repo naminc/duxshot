@@ -77,6 +77,10 @@ export function metadata(locale: Locale, section?: Section): Metadata {
     alternates: { canonical, languages: { en: url("en", section), vi: url("vi", section), "x-default": url("en", section) } },
     openGraph: { type: "website", siteName: "DuxShot", title, description: copy.description, url: canonical, locale: locale === "vi" ? "vi_VN" : "en_US", images: [{ url: image, width: 1200, height: 630, alt: "DuxShot" }] },
     twitter: { card: "summary_large_image", title, description: copy.description, images: [image] },
-    icons: { icon: "/icons/duxshot.svg", apple: "/icons/icon-192.png" }, manifest: "/manifest.webmanifest",
+    icons: {
+      icon: { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
+      apple: "/icons/icon-192.png",
+    },
+    manifest: "/manifest.webmanifest",
   };
 }
